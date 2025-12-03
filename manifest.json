@@ -1,23 +1,36 @@
 {
   "manifest_version": 3,
-  "name": "CAPTCHA Solver",
-  "version": "1.0",
-  "description": "Automatically solves audio CAPTCHAs using the Assembly API.",
-  "permissions": ["activeTab", "scripting", "webNavigation", "storage"],
-  "host_permissions": ["<all_urls>"],
-  "action": {
-    "default_popup": "popup.html",
-    "default_icon": "icon.jpg"
-  },
+  "name": "i-fix",
+  "version": "1.3.1",
+  "description": "Let me solve it!",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "webNavigation",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://tckimlik.nvi.gov.tr/*",
+    "https://www.google.com/recaptcha/*",
+    "https://api.assemblyai.com/*"
+  ],
   "icons": {
-    "16": "icon.jpg",
-     "48": "icon.jpg",
-    "128": "icon.jpg"
+    "16": "favicon.png",
+    "48": "favicon.png",
+    "128": "favicon-large.png"
   },
-  "content_scripts": [{
-    "matches": ["<all_urls>"],
-    "js": ["script.js"],
-    "run_at": "document_idle",
-    "all_frames": true
-  }]
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tckimlik.nvi.gov.tr/Modul/TcKimlikNoDogrula",
+        "https://tckimlik.nvi.gov.tr/Modul/YabanciKimlikNoDogrula",
+        "https://www.google.com/recaptcha/*"
+      ],
+      "js": [
+        "script.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
 }
